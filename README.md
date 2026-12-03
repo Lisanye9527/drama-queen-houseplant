@@ -18,3 +18,7 @@ node main.ts
 
 On Node 22.18 or later TypeScript runs directly. The entry line is
 printed to stdout and written to `/output/entry.txt`.
+
+The program guards the gate before writing: the line must be a
+single line of 1 to 140 characters and not only whitespace, or it
+throws instead of delivering an invalid entry.

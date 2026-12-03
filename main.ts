@@ -20,8 +20,16 @@ if (line.trim().length === 0) {
   throw new Error("entry line is only whitespace");
 }
 
+if (line.includes("\n")) {
+  throw new Error("entry must be a single line");
+}
+
 const target = "/output/entry.txt";
 
-mkdirSync(dirname(target), { recursive: true });
-writeFileSync(target, line, "utf8");
+function deliver(text: string): void {
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, text, "utf8");
+}
+
+deliver(line);
 console.log(line);
